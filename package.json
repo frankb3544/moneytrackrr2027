@@ -11,7 +11,8 @@
     "dev:api": "tsx watch --env-file-if-exists=.env server.ts",
     "fonts": "node scripts/extract-fonts.mjs",
     "build": "npm run fonts && vite build",
-    "build:vercel": "npm run build && node scripts/build-vercel.mjs",
+    "db:setup": "node --env-file-if-exists=.env scripts/setup-db.mjs",
+    "build:vercel": "npm run db:setup && npm run build && node scripts/build-vercel.mjs",
     "start": "tsx --env-file-if-exists=.env server.ts",
     "typecheck": "tsc --noEmit"
   },

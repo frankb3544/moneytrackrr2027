@@ -6,7 +6,8 @@ import postgres from 'postgres'
 export const db = new Kysely<DB>({
 plugins: [new CamelCasePlugin()],
 dialect: new PostgresJSDialect({
-postgres: postgres(process.env.FLOOT_DATABASE_URL, {
+// Vercel database integrations set DATABASE_URL.
+postgres: postgres((process.env.FLOOT_DATABASE_URL || process.env.DATABASE_URL)!, {
 prepare: false,
 idle_timeout: 10,
 max: 3,
