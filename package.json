@@ -11,6 +11,7 @@
     "dev:api": "tsx watch --env-file-if-exists=.env server.ts",
     "fonts": "node scripts/extract-fonts.mjs",
     "build": "npm run fonts && vite build",
+    "build:vercel": "npm run build && node scripts/build-vercel.mjs",
     "start": "tsx --env-file-if-exists=.env server.ts",
     "typecheck": "tsc --noEmit"
   },
@@ -77,6 +78,7 @@
     "@types/react-dom": "^19.0.0",
     "@types/react-helmet": "^6.1.0",
     "@vitejs/plugin-react": "^4.3.0",
+    "esbuild": "^0.28.2",
     "typescript": "^5.6.0",
     "vite": "^6.0.0"
   }
