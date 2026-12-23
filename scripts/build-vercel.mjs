@@ -114,8 +114,6 @@ await writeFile(
       { src: "^/_api/.*$", dest: "/api" },
       { src: "^/assets/.*$", headers: { "cache-control": "public, max-age=31536000, immutable" }, continue: true },
       { handle: "filesystem" },
-      // The images are still in Floot's storage. Files put in static/_cdn/static/ win over this.
-      { src: "^/_cdn/static/(.*)$", dest: "https://moneytrackrr.floot.app/_cdn/static/$1" },
       // Page URLs have no file extension. Everything else that is missing is a 404.
       { src: "^/[^.]*$", dest: "/index.html" },
     ],

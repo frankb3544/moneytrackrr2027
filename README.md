@@ -17,8 +17,6 @@ Without a database you can still open `/dashboard?demo=true`.
 Pushes to `main` deploy to production. `vercel.json` runs `npm run build:vercel`, which serves `dist/`
 as static files and bundles every endpoint into one function (`scripts/build-vercel.mjs`).
 Set the variables from `.env.example` in the Vercel project settings (`PORT` is not needed).
-Images missing from `static/_cdn/static/` are fetched from the Floot site, so add them there before
-taking the Floot site down.
 
 ## Layout
 
