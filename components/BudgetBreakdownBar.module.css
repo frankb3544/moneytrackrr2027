@@ -1,0 +1,37 @@
+@layer base {
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  .score {
+    font-family: var(--font-family-monospace);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .progressWrapper {
+    width: 100%;
+  }
+
+  .description {
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+    margin: 0;
+    line-height: 1.4;
+  }
+}

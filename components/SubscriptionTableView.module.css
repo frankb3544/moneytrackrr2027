@@ -1,0 +1,147 @@
+@layer base {
+  .tableContainer {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table thead {
+    background-color: var(--muted);
+  }
+
+  .table th {
+    padding: var(--spacing-3) var(--spacing-4);
+    text-align: left;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--foreground);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table td {
+    padding: var(--spacing-4);
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .row:last-child td {
+    border-bottom: none;
+  }
+
+  .row:hover {
+    background-color: var(--muted);
+  }
+
+  .thName {
+    min-width: 200px;
+  }
+
+  .thCategory {
+    min-width: 120px;
+  }
+
+  .thAmount {
+    min-width: 100px;
+  }
+
+  .thFrequency {
+    min-width: 100px;
+  }
+
+  .thStatus {
+    min-width: 100px;
+  }
+
+  .thNextCharge {
+    min-width: 120px;
+  }
+
+  .thActions {
+    width: 100px;
+  }
+
+  .nameCell {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+
+  .icon {
+    flex-shrink: 0;
+  }
+
+  .name {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .subText {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    margin-top: var(--spacing-1);
+  }
+
+  .tdName {
+    font-weight: 500;
+  }
+
+  .tdAmount {
+    font-family: var(--font-family-monospace);
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .tdCategory,
+  .tdFrequency {
+    color: var(--muted-foreground);
+  }
+
+  .tdStatus {
+    white-space: nowrap;
+  }
+
+  .statusCell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-1);
+  }
+
+  .cancelledDate {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .tdNextCharge {
+    color: var(--muted-foreground);
+  }
+
+  .tdActions {
+    text-align: right;
+  }
+
+  .actionsContainer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-1);
+  }
+
+  .deleteButton {
+    color: var(--muted-foreground);
+  }
+
+  .deleteButton:hover {
+    color: var(--error);
+    background-color: color-mix(in srgb, var(--error) 10%, transparent);
+  }
+
+  .capitalize {
+    text-transform: capitalize;
+  }
+}

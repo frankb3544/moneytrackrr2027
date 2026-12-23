@@ -1,0 +1,101 @@
+@layer base {
+  .loadingContainer {
+    width: 100%;
+    min-height: 200px;
+    display: flex;
+  }
+
+  .loadingSkeleton {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    border-radius: var(--radius-lg);
+  }
+
+  .cardContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .upsellCard {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .iconContainer {
+    background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--primary);
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-4);
+  }
+
+  .lockIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .upsellTitle {
+    font-family: var(--font-family-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--foreground);
+    margin-bottom: var(--spacing-2);
+  }
+
+  .upsellDesc {
+    font-size: 0.9375rem;
+    color: var(--muted-foreground);
+    margin-bottom: var(--spacing-6);
+    line-height: 1.5;
+  }
+
+  .badgeContainer {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .upgradeBtn {
+    width: 100%;
+  }
+
+  /* Overlay Variant Styles */
+  .overlayContainer {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .overlayContentBlurred {
+    filter: blur(8px) grayscale(40%);
+    opacity: 0.6;
+    pointer-events: none;
+    user-select: none;
+    transition: filter var(--animation-duration-normal) ease;
+  }
+
+  .overlayWrapper {
+    position: absolute;
+    inset: 0;
+    z-index: var(--z-content);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-4);
+    background-color: color-mix(in srgb, var(--background) 40%, transparent);
+  }
+}

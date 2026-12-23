@@ -1,0 +1,26 @@
+@layer base {
+  .container {
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    border: 1px solid var(--border);
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .monogram {
+    background-color: var(--primary);
+    color: #ffffff;
+    border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+    font-weight: 500;
+  }
+}

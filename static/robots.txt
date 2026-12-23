@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /_api/
+
+Sitemap: https://www.moneytrackrr.com/sitemap.xml

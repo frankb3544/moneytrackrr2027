@@ -1,0 +1,58 @@
+.banner {
+  background: linear-gradient(
+    90deg,
+    var(--warning) 0%,
+    var(--chart-color-4) 100%
+  );
+  color: var(--warning-foreground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-2) var(--spacing-4);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  width: 100%;
+  position: relative;
+  z-index: var(--z-nav-low);
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ctaButton {
+  height: 2rem;
+  font-size: 0.875rem;
+  padding: 0 var(--spacing-3);
+  background-color: var(--background);
+  color: var(--foreground);
+  border: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.ctaButton:hover {
+  background-color: var(--surface);
+}
+
+@media (max-width: 640px) {
+  .banner {
+    flex-direction: column;
+    gap: var(--spacing-2);
+    padding: var(--spacing-3) var(--spacing-4);
+    text-align: center;
+  }
+}

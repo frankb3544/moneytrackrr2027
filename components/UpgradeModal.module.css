@@ -1,0 +1,231 @@
+@layer base {
+  .modalContent {
+    /* Override default dialog constraints to fit 3 cards */
+    width: 90vw !important;
+    max-width: 1100px !important;
+    padding: var(--spacing-8) !important;
+    max-height: 90vh !important;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: var(--spacing-6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .currentPlan {
+    margin-bottom: var(--spacing-4);
+  }
+
+  .title {
+    font-size: 2rem !important;
+    font-family: var(--font-family-heading);
+    font-weight: 800;
+    margin-bottom: var(--spacing-2);
+  }
+
+  .subtitle {
+    font-size: 1.125rem;
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--muted-foreground);
+    line-height: 1.5;
+  }
+
+  .toggleWrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: var(--spacing-8);
+  }
+
+  .toggleContainer {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    background-color: var(--surface);
+    padding: var(--spacing-3) 1.25rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+  }
+
+  .toggleLabel {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--muted-foreground);
+    transition: color var(--animation-duration-normal) ease;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: 0;
+  }
+
+  .activeLabel {
+    color: var(--foreground);
+    font-weight: 600;
+  }
+
+  .saveBadge {
+    font-size: 0.75rem;
+    padding: var(--spacing-1) var(--spacing-2);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-6);
+  }
+
+  .card {
+    background-color: var(--card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    padding: var(--spacing-6);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--animation-duration-normal) ease, box-shadow var(--animation-duration-normal) ease;
+    position: relative;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cardPro {
+    border: 2px solid var(--primary);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cardPro:hover {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .popularBadge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    padding: var(--spacing-1) var(--spacing-4);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .cardLifetime {
+    background: linear-gradient(to bottom right, var(--card), color-mix(in srgb, var(--accent) 15%, transparent));
+    border-color: var(--accent);
+  }
+
+  .limitedBadge {
+    position: absolute;
+    top: var(--spacing-4);
+    right: var(--spacing-4);
+  }
+
+  .cardHeader {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .planName {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-2);
+    color: var(--foreground);
+  }
+
+  .priceContainer {
+    display: flex;
+    align-items: baseline;
+    gap: var(--spacing-2);
+  }
+
+  .price {
+    font-size: 2.5rem;
+    font-weight: 800;
+    font-family: var(--font-family-heading);
+    letter-spacing: -0.02em;
+  }
+  
+  .originalPrice {
+    color: var(--muted-foreground);
+    font-size: 1.125rem;
+    font-weight: 500;
+    opacity: 0.7;
+  }
+
+  .period {
+    color: var(--muted-foreground);
+    font-size: 1rem;
+  }
+
+  .cardFeatures {
+    flex-grow: 1;
+    margin-bottom: var(--spacing-6);
+  }
+
+  .featureList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  .featureList li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    line-height: 1.4;
+    color: var(--foreground);
+    font-size: 0.875rem;
+  }
+
+  .checkIcon {
+    color: var(--primary);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .cardFooter {
+    margin-top: auto;
+  }
+
+  .fullWidth {
+    width: 100%;
+  }
+
+  @media (max-width: 1024px) {
+    .modalContent {
+      padding: var(--spacing-6) !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .modalContent {
+      padding: var(--spacing-4) !important;
+    }
+
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .toggleContainer {
+      flex-direction: column;
+      padding: var(--spacing-3) var(--spacing-4);
+    }
+  }
+}

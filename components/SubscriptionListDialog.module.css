@@ -1,0 +1,157 @@
+.dialogContent {
+  max-width: 600px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.subscriptionList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  overflow-y: auto;
+  max-height: 50vh;
+  padding: var(--spacing-2);
+  margin: 0 calc(-1 * var(--spacing-2));
+}
+
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-8);
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.subscriptionRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-3);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  transition: background-color var(--animation-duration-fast) ease;
+}
+
+.subscriptionRow:hover {
+  background-color: var(--muted);
+}
+
+.subscriptionRow.urgent {
+  background-color: color-mix(in srgb, var(--warning) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
+}
+
+.subscriptionInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  flex: 1;
+  min-width: 0;
+}
+
+.subscriptionDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  min-width: 0;
+  flex: 1;
+}
+
+.subscriptionName {
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subscriptionMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  flex-wrap: wrap;
+}
+
+.categoryBadge,
+.frequencyBadge {
+  font-size: 0.75rem;
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+  font-weight: 500;
+}
+
+.frequencyBadge {
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.dateText {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.urgentBadge {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  font-size: 0.75rem;
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--warning);
+  color: var(--warning-foreground);
+  font-weight: 500;
+}
+
+.subscriptionAmount {
+  font-family: var(--font-family-monospace);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-4);
+  margin-top: var(--spacing-2);
+  border-top: 2px solid var(--border);
+  background-color: var(--surface);
+  border-radius: var(--radius);
+}
+
+.totalLabel {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.totalAmount {
+  font-family: var(--font-family-monospace);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+@media (max-width: 640px) {
+  .dialogContent {
+    max-width: 95vw;
+  }
+
+  .subscriptionRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-2);
+  }
+
+  .subscriptionAmount {
+    align-self: flex-end;
+  }
+}

@@ -1,0 +1,136 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: auto; min-height: 4rem;
+  padding: 0 var(--spacing-6);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.logoImage {
+  height: 5.75rem;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  transition: all var(--animation-duration-fast) ease;
+}
+
+.navLink:hover {
+  color: var(--foreground);
+  background-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+
+.navLink.active {
+  color: var(--primary);
+  background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.userMenu {
+  display: flex;
+  align-items: center;
+}
+
+.userButton {
+  padding: var(--spacing-1) var(--spacing-2);
+  height: auto;
+  gap: var(--spacing-3);
+}
+
+.avatar {
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--border);
+}
+
+.userName {
+  font-weight: 500;
+  font-size: 0.9375rem;
+  display: none;
+}
+
+.menuIcon {
+  margin-right: var(--spacing-2);
+}
+
+.main {
+  flex: 1;
+  padding: var(--spacing-6);
+  overflow-y: auto;
+}
+
+.contentContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .userName {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .logoImage {
+    height: 4rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .header {
+    padding: var(--spacing-1) var(--spacing-3);
+  }
+  
+  .logoImage {
+    height: 3rem;
+  }
+  
+  .navLink span {
+    display: none;
+  }
+  
+  .navLink {
+    padding: var(--spacing-2);
+  }
+}

@@ -1,0 +1,295 @@
+@layer base {
+  .content {
+    max-width: 34rem;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+  }
+
+  .scrollBody {
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-right: var(--spacing-1);
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  .sectionTitle {
+    font-family: var(--font-family-heading);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+  }
+
+  /* Content grid */
+  .contentGrid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .contentCard {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    padding: var(--spacing-3) var(--spacing-4);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color var(--animation-duration-fast) ease,
+      background-color var(--animation-duration-fast) ease;
+  }
+
+  .contentCard:hover {
+    border-color: var(--primary);
+    background-color: var(--surface);
+  }
+
+  .contentCardChecked {
+    border-color: var(--primary);
+    background-color: color-mix(in srgb, var(--primary) 6%, transparent);
+  }
+
+  /* Hide the actual checkbox visually but keep it accessible */
+  .hiddenCheckbox {
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .contentCardIcon {
+    flex-shrink: 0;
+    color: var(--primary);
+    margin-top: 0.1rem;
+  }
+
+  .contentCardInfo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    min-width: 0;
+  }
+
+  .contentCardLabel {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--foreground);
+  }
+
+  .contentCardDesc {
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+    line-height: 1.4;
+  }
+
+  /* Filters collapsible */
+  .filtersToggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: none;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0 0 var(--spacing-2) 0;
+    cursor: pointer;
+    color: var(--foreground);
+  }
+
+  .filtersToggle:hover .sectionTitle {
+    color: var(--primary);
+  }
+
+  .chevron {
+    color: var(--muted-foreground);
+    transition: transform var(--animation-duration-fast) ease;
+  }
+
+  .filtersToggleOpen .chevron {
+    transform: rotate(180deg);
+  }
+
+  .filtersBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    padding-top: var(--spacing-4);
+  }
+
+  .filterGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .filterGroupHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .filterGroupLabel {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+    margin: 0;
+  }
+
+  .toggleAllBtn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    padding: 0;
+    font-family: var(--font-family-base);
+  }
+
+  .toggleAllBtn:hover {
+    text-decoration: underline;
+  }
+
+  .checkboxRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-3) 1.25rem;
+  }
+
+  .checkboxLabel {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    font-size: 0.875rem;
+    color: var(--foreground);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .categoryGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-2) var(--spacing-4);
+  }
+
+  /* Format selection */
+  .formatRow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-3);
+  }
+
+  .formatCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-2);
+    padding: var(--spacing-3) var(--spacing-2);
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    text-align: center;
+    transition: border-color var(--animation-duration-fast) ease,
+      background-color var(--animation-duration-fast) ease;
+  }
+
+  .formatCard:hover:not(:disabled) {
+    border-color: var(--primary);
+    background-color: var(--surface);
+  }
+
+  .formatCard:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .formatCardSelected {
+    border-color: var(--primary);
+    background-color: color-mix(in srgb, var(--primary) 8%, transparent);
+  }
+
+  .formatIcon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .csvIcon {
+    background-color: color-mix(in srgb, var(--success) 15%, transparent);
+    color: var(--success);
+  }
+
+  .pdfIcon {
+    background-color: color-mix(in srgb, var(--error) 15%, transparent);
+    color: var(--error);
+  }
+
+  .jsonIcon {
+    background-color: color-mix(in srgb, var(--info) 15%, transparent);
+    color: var(--info);
+  }
+
+  .formatLabelRow {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-1);
+  }
+
+  .formatLabel {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--foreground);
+  }
+
+  .lockBadge {
+    font-size: 0.625rem;
+    padding: 0 var(--spacing-1);
+  }
+
+  .formatDesc {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    line-height: 1.3;
+  }
+
+  /* Error */
+  .errorText {
+    font-size: 0.875rem;
+    color: var(--error);
+    margin: 0;
+  }
+
+  /* Footer */
+  .footer {
+    padding-top: var(--spacing-4);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .spin {
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}

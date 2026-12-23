@@ -1,0 +1,156 @@
+@layer base {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav-sticky);
+    background-color: var(--background);
+    border-bottom: 1px solid var(--border);
+    transition: background-color var(--animation-duration-normal) ease;
+  }
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-2) var(--spacing-8);
+    max-width: 1200px;
+    margin: 0 auto;
+    height: auto;
+    min-height: 4.5rem;
+  }
+
+  .logoLink {
+    display: flex;
+    align-items: center;
+    outline: none;
+  }
+
+  .logoLink:focus-visible {
+    box-shadow: var(--shadow-focus);
+    border-radius: var(--radius-sm);
+  }
+
+  .logoImage {
+    height: 3.5rem;
+    width: auto;
+    object-fit: contain;
+    transition: height var(--animation-duration-normal) ease;
+  }
+
+  /* Desktop View */
+  .desktopNav {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+  }
+
+  .divider {
+    width: 1px;
+    height: 1.5rem;
+    background-color: var(--border);
+    margin: 0 var(--spacing-1);
+  }
+
+  .activeLink {
+    background-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+    color: var(--primary);
+  }
+
+  .authGroup {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+
+  .mobileNav {
+    display: none;
+  }
+
+  /* Mobile Sheet Content */
+  .mobileSheet {
+    padding: 0;
+  }
+
+  .sheetHeader {
+    padding: var(--spacing-4) var(--spacing-6);
+  }
+
+  .sheetTitle {
+    font-size: 1.5rem;
+    color: var(--foreground);
+  }
+
+  .mobileMenuContent {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-2) var(--spacing-4);
+    height: 100%;
+    overflow-y: auto;
+  }
+
+  .mobileMenuItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-4) var(--spacing-2);
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--foreground);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    cursor: pointer;
+    min-height: 44px; /* Ensure fat finger tap target */
+    text-align: left;
+    font-family: inherit;
+  }
+
+  .mobileMenuItem:hover, .mobileMenuItem:active {
+    color: var(--primary);
+    background-color: color-mix(in srgb, var(--primary) 5%, transparent);
+  }
+
+  .mobileAuthDivider {
+    margin: var(--spacing-6) 0;
+  }
+
+  .mobileAuthActions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  .mobileActionButton {
+    width: 100%;
+    min-height: 3rem;
+  }
+
+  /* Responsive breakpoints */
+  @media (min-width: 768px) {
+    .logoImage {
+      height: 4.5rem; /* Larger desktop feel without extreme size */
+    }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: var(--spacing-2) var(--spacing-4);
+      min-height: 4rem;
+    }
+    
+    .logoImage {
+      height: 2.75rem; /* Shrunk for mobile */
+    }
+
+    .desktopNav {
+      display: none;
+    }
+
+    .mobileNav {
+      display: block;
+    }
+  }
+}

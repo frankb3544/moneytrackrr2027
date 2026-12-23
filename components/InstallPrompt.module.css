@@ -1,0 +1,131 @@
+@layer base {
+  .promptOverlay {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: var(--z-critical);
+    padding: var(--spacing-4);
+    display: flex;
+    justify-content: center;
+    pointer-events: none; /* Let clicks pass through outside the card */
+  }
+
+  .promptCard {
+    background-color: var(--surface);
+    color: var(--surface-foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-4) var(--spacing-6) var(--spacing-6);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 400px;
+    pointer-events: auto; /* Re-enable clicks on the card */
+    position: relative;
+    animation: slideUp var(--animation-duration-normal) ease-out forwards;
+    /* Safe area bottom padding for mobile devices */
+    padding-bottom: calc(var(--spacing-6) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .closeButton {
+    position: absolute;
+    top: var(--spacing-2);
+    right: var(--spacing-2);
+    background: transparent;
+    border: none;
+    color: var(--muted-foreground);
+    padding: var(--spacing-2);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--animation-duration-fast), color var(--animation-duration-fast);
+  }
+
+  .closeButton:hover {
+    background-color: var(--muted);
+    color: var(--foreground);
+  }
+
+  .promptHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .appIcon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-md);
+    background-color: var(--card); /* Placeholder color until img loads */
+    box-shadow: var(--shadow-sm);
+  }
+
+  .title {
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+    margin: 0 0 var(--spacing-1) 0;
+  }
+
+  .subtitle {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    margin: 0;
+  }
+
+  .iosInstructions {
+    font-size: 0.9375rem;
+    color: var(--foreground);
+    background-color: var(--card);
+    padding: var(--spacing-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+  }
+
+  .iosInstructions p {
+    margin: 0 0 var(--spacing-2) 0;
+    font-weight: 500;
+  }
+
+  .iosInstructions ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .iosInstructions li {
+    line-height: 1.4;
+  }
+
+  .inlineIcon {
+    display: inline-block;
+    vertical-align: text-bottom;
+    color: var(--primary);
+  }
+
+  .androidActions {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-2);
+  }
+
+  .installButton {
+    width: 100%;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

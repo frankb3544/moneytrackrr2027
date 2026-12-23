@@ -1,0 +1,51 @@
+@layer base {
+  .warningContainer {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+    background-color: color-mix(in srgb, var(--warning) 10%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+    padding: var(--spacing-3) var(--spacing-4);
+    border-radius: var(--radius-md);
+    margin-top: var(--spacing-2);
+    animation: fadeIn var(--animation-duration-normal) ease-in-out;
+  }
+
+  .icon {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--warning);
+    margin-top: 2px; /* Visual alignment with title */
+  }
+
+  .textContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+  }
+
+  .title {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--warning);
+  }
+
+  .description {
+    font-size: 0.875rem;
+    color: var(--card-foreground);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

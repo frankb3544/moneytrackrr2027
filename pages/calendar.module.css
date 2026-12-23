@@ -1,0 +1,279 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+}
+
+.title {
+  font-family: var(--font-family-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-1);
+}
+
+.subtitle {
+  color: var(--muted-foreground);
+  font-size: 1.125rem;
+}
+
+.summaryCard {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3) var(--spacing-5);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 180px;
+}
+
+.summaryLabel {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin-bottom: var(--spacing-1);
+}
+
+.summaryValue {
+  font-family: var(--font-family-monospace);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.contentWrapper {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-4);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendarContainer {
+  flex: 1;
+  overflow: hidden;
+  /* Adjusting scale for Big Calendar specifically if needed, 
+     but usually better to let it fit naturally or scale specifically.
+     Keeping scale here to match previous look if intended, 
+     but applying it to the inner container. */
+  transform: scale(0.95); /* Adjusted scale to be slightly larger */
+  transform-origin: top center;
+  height: 100%;
+}
+
+.customViewContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-2);
+}
+
+/* Toolbar Styles */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-4);
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+}
+
+.toolbarLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.navButtons {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.toolbarLabel {
+  font-family: var(--font-family-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.toolbarRight {
+  display: flex;
+  align-items: center;
+}
+
+.viewButtons {
+  display: flex;
+  background-color: var(--surface);
+  padding: var(--spacing-1);
+  border-radius: var(--radius);
+  gap: var(--spacing-1);
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+}
+
+/* Skeleton Styles */
+.titleSkeleton {
+  width: 200px;
+  height: 2.5rem;
+  margin-bottom: var(--spacing-2);
+}
+
+.summarySkeleton {
+  width: 180px;
+  height: 4rem;
+}
+
+.calendarSkeleton {
+  width: 100%;
+  height: 600px;
+  border-radius: var(--radius-lg);
+}
+
+/* React Big Calendar Overrides for Dark Theme */
+/* All :global selectors are scoped to .calendarContainer to be pure */
+
+.calendarContainer :global(.rbc-calendar) {
+  font-family: var(--font-family-base);
+  color: var(--foreground);
+}
+
+.calendarContainer :global(.rbc-header) {
+  padding: var(--spacing-2);
+  font-weight: 600;
+  color: var(--muted-foreground);
+  border-bottom: 1px solid var(--border);
+}
+
+.calendarContainer :global(.rbc-month-view), 
+.calendarContainer :global(.rbc-time-view), 
+.calendarContainer :global(.rbc-agenda-view) {
+  border: none;
+}
+
+.calendarContainer :global(.rbc-month-row) {
+  border-bottom: 1px solid var(--border);
+}
+
+.calendarContainer :global(.rbc-day-bg) {
+  border-left: 1px solid var(--border);
+}
+
+.calendarContainer :global(.rbc-day-bg:first-child) {
+  border-left: none;
+}
+
+.calendarContainer :global(.rbc-off-range-bg) {
+  background-color: var(--surface);
+  opacity: 0.5;
+}
+
+.calendarContainer :global(.rbc-today) {
+  background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.calendarContainer :global(.rbc-event) {
+  padding: 2px 5px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.calendarContainer :global(.rbc-event:focus) {
+  outline: 2px solid var(--primary);
+}
+
+.calendarContainer :global(.rbc-show-more) {
+  background-color: transparent;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.calendarContainer :global(.rbc-time-header-content) {
+  border-left: 1px solid var(--border);
+}
+
+.calendarContainer :global(.rbc-time-content) {
+  border-top: 1px solid var(--border);
+}
+
+.calendarContainer :global(.rbc-timeslot-group) {
+  border-bottom: 1px solid var(--border);
+}
+
+.calendarContainer :global(.rbc-time-view-resources .rbc-time-gutter), 
+.calendarContainer :global(.rbc-time-view-resources .rbc-time-header-gutter) {
+  border-right: 1px solid var(--border);
+}
+
+.calendarContainer :global(.rbc-day-slot .rbc-time-slot) {
+  border-top: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+}
+
+/* Agenda View Styling */
+.calendarContainer :global(.rbc-agenda-view table.rbc-agenda-table) {
+  border: none;
+  border-collapse: separate;
+  border-spacing: 0 var(--spacing-2);
+}
+
+.calendarContainer :global(.rbc-agenda-view table.rbc-agenda-table tbody > tr > td) {
+  border: none;
+  vertical-align: middle;
+  padding: var(--spacing-2) var(--spacing-3);
+  background-color: var(--surface);
+}
+
+.calendarContainer :global(.rbc-agenda-view table.rbc-agenda-table tbody > tr > td:first-child) {
+  border-top-left-radius: var(--radius);
+  border-bottom-left-radius: var(--radius);
+}
+
+.calendarContainer :global(.rbc-agenda-view table.rbc-agenda-table tbody > tr > td:last-child) {
+  border-top-right-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+}
+
+.calendarContainer :global(.rbc-agenda-date-cell) {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.calendarContainer :global(.rbc-agenda-time-cell) {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.calendarContainer :global(.rbc-agenda-event-cell) {
+  color: var(--foreground);
+}
+
+.calendarContainer :global(.rbc-agenda-content) {
+  border: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .toolbarLeft, .toolbarRight {
+    justify-content: space-between;
+    width: 100%;
+  }
+  
+  .viewButtons {
+    width: 100%;
+    justify-content: center;
+  }
+}

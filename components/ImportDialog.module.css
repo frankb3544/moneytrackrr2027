@@ -1,0 +1,44 @@
+@layer base {
+  .icon {
+    width: 1rem;
+    height: 1rem;
+    margin-right: var(--spacing-2);
+  }
+
+  .dialogContent {
+    max-width: 36rem;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    margin-top: var(--spacing-4);
+    margin-bottom: var(--spacing-2);
+  }
+
+  .fileSection {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+  }
+
+  .hiddenInput {
+    display: none;
+  }
+
+  .uploadButton {
+    flex-shrink: 0;
+  }
+
+  .orText {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+
+  .textarea {
+    font-family: var(--font-family-monospace);
+    font-size: 0.875rem;
+    min-height: 12rem;
+  }
+}

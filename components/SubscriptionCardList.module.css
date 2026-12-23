@@ -1,0 +1,147 @@
+@layer base {
+  .card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-5);
+    display: flex;
+    gap: var(--spacing-4);
+    align-items: flex-start;
+    transition: border-color var(--animation-duration-fast) ease;
+  }
+
+  .card:hover {
+    border-color: var(--primary);
+  }
+
+  .iconSection {
+    flex-shrink: 0;
+  }
+
+  .mainContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    min-width: 0;
+  }
+
+  .titleRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-4);
+    flex-wrap: wrap;
+  }
+
+  .title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .badges {
+    display: flex;
+    gap: var(--spacing-2);
+    flex-shrink: 0;
+  }
+
+  .capitalize {
+    text-transform: capitalize;
+  }
+
+  .detailsGrid {
+    display: flex;
+    gap: var(--spacing-6);
+    flex-wrap: wrap;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+
+  .detailItem {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .detailLabel {
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  .detailValue {
+    font-family: var(--font-family-monospace);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--primary);
+  }
+
+  .detailIcon {
+    opacity: 0.7;
+  }
+
+  .subItems {
+    padding: var(--spacing-2) var(--spacing-3);
+    background-color: var(--muted);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+  }
+
+  .subItemsLabel {
+    color: var(--muted-foreground);
+    font-weight: 500;
+  }
+
+  .notes {
+    padding: var(--spacing-2) var(--spacing-3);
+    background-color: var(--muted);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    display: flex;
+    gap: var(--spacing-2);
+  }
+
+  .notesLabel {
+    font-weight: 500;
+    color: var(--foreground);
+    flex-shrink: 0;
+  }
+
+  .notesText {
+    color: var(--muted-foreground);
+  }
+
+  .actions {
+    flex-shrink: 0;
+    display: flex;
+    gap: var(--spacing-1);
+  }
+
+  .editButton {
+    color: var(--muted-foreground);
+  }
+
+  .editButton:hover {
+    color: var(--primary);
+    background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+  }
+
+  .deleteButton {
+    color: var(--muted-foreground);
+  }
+
+  .deleteButton:hover {
+    color: var(--error);
+    background-color: color-mix(in srgb, var(--error) 10%, transparent);
+  }
+
+  .cancelledLabel {
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+
+  .cancelledValue {
+    color: var(--muted-foreground);
+  }
+}

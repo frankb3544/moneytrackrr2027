@@ -1,0 +1,102 @@
+.formContainer {
+  width: 100%;
+}
+
+.fieldsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  color: var(--foreground);
+}
+
+.sectionHeader h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.sectionIcon {
+  color: var(--muted-foreground);
+}
+
+.sectionDisabled {
+  opacity: 0.5;
+  pointer-events: none;
+  position: relative;
+}
+
+.comingSoonNote {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin-top: 0;
+  margin-bottom: var(--spacing-2);
+}
+
+.separator {
+  height: 1px;
+  background-color: var(--border);
+  width: 100%;
+}
+
+.switchRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  padding: var(--spacing-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--card);
+}
+
+.switchLabelContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  flex: 1;
+}
+
+.warningBox {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3);
+  background-color: color-mix(in srgb, var(--warning) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 30%, transparent);
+  border-radius: var(--radius);
+  color: var(--warning-foreground);
+  font-size: 0.875rem;
+  /* Ensure text is readable on light/dark modes if warning-foreground is always white */
+  /* Override for better contrast in this specific context if needed, but sticking to vars is safer */
+  color: var(--warning); 
+}
+
+/* Dark mode adjustment for warning text if needed */
+:global(.dark) .warningBox {
+  color: var(--warning);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--spacing-2);
+}
+
+.testActionRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--spacing-2);
+}

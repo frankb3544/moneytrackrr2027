@@ -1,0 +1,203 @@
+@import url(https://fonts.googleapis.com/css2?family=Space+Grotesk:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap);
+
+
+
+
+
+
+:root {
+  /* Content layers */
+  --z-content-low: 10; /* Minor elevated content */
+  --z-content: 20; /* Standard elevated content */
+  --z-content-high: 30; /* Important content that needs prominence */
+
+  /* Navigation layers */
+  --z-nav-low: 100; /* Secondary navigation components */
+  --z-nav: 200; /* Primary navigation bars */
+  --z-nav-sticky: 300; /* Sticky navigation elements */
+
+  /* Overlay layers */
+  --z-overlay: 400;
+
+  --z-spotlight: 1000; /* Tutorial spotlights/guided help */
+
+  /* System layers */
+  --z-critical: 2000; /* Critical system notifications */
+
+  /* spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-7: 1.75rem;
+  --spacing-8: 2rem;
+  --spacing-9: 2.25rem;
+  --spacing-10: 2.5rem;
+  --spacing-11: 2.75rem;
+  --spacing-12: 3rem;
+  --spacing-13: 3.25rem;
+  --spacing-14: 3.5rem;
+  --spacing-15: 3.75rem;
+  --spacing-16: 4rem;
+  --spacing-17: 4.25rem;
+  --spacing-18: 4.5rem;
+  --spacing-19: 4.75rem;
+  --spacing-20: 5rem;
+}
+
+:root {
+  /* LIGHT MODE Defaults - MoneyTrackrr Theme */
+  
+  /* Backgrounds: Warm beige/cream */
+  --background: hsl(40 30% 96%); 
+  --foreground: hsl(150 40% 10%);
+
+  /* Surface: Slightly darker beige for contrast */
+  --surface: hsl(40 20% 92%);
+  --surface-foreground: hsl(150 40% 10%);
+
+  /* Sidebar: Light tan/beige panel */
+  --sidebar: hsl(40 20% 90%);
+  --sidebar-foreground: hsl(150 40% 15%);
+
+  /* Cards: Off-white/cream */
+  --card: hsl(40 30% 98%);
+  --card-foreground: hsl(150 40% 10%);
+
+  /* Popups/Modals */
+  --popup: hsl(40 30% 98%);
+  --popup-foreground: hsl(150 40% 10%);
+
+  /* Primary: Money Green */
+  --primary: hsl(150 40% 40%);
+  --primary-foreground: hsl(0 0% 100%);
+
+  /* Secondary: Light beige/tan */
+  --secondary: hsl(40 15% 85%);
+  --secondary-foreground: hsl(150 40% 15%);
+
+  /* Accent: Light mint green */
+  --accent: hsl(150 50% 85%);
+  --accent-foreground: hsl(150 60% 20%);
+
+  /* Muted: Soft beige tones */
+  --muted: hsl(40 10% 88%);
+  --muted-foreground: hsl(150 10% 40%);
+
+  /* Status Colors */
+  --success: hsl(140 60% 35%);
+  --success-foreground: hsl(0 0% 100%);
+  --error: hsl(0 70% 50%);
+  --error-foreground: hsl(0 0% 100%);
+  --warning: hsl(35 90% 45%);
+  --warning-foreground: hsl(0 0% 100%);
+  --info: hsl(200 70% 45%);
+  --info-foreground: hsl(0 0% 100%);
+  --info-hover: hsl(200 70% 40%);
+  --info-active: hsl(200 70% 30%);
+
+  /* Borders: Light tan/beige */
+  --border: hsl(40 15% 80%);
+
+  /* Font Families - Unchanged */
+  --font-family-base: 'Space Grotesk', sans-serif;
+  --font-family-heading: 'Space Grotesk', sans-serif;
+  --font-family-monospace: 'JetBrains Mono', monospace;
+  --font-family-cursive: 'Space Grotesk', sans-serif;
+
+  /* Shadows: Warmer shadow tones */
+  --shadow: 0 1px 2px 0 hsl(40 20% 10% / 0.08);
+  --shadow-md: 0 4px 6px -1px hsl(40 20% 10% / 0.08), 0 2px 4px -1px hsl(40 20% 10% / 0.04);
+  --shadow-lg: 0 10px 15px -3px hsl(40 20% 10% / 0.08), 0 4px 6px -2px hsl(40 20% 10% / 0.04);
+  --shadow-focus: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+
+  /* Radius - Unchanged */
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* Animation - Unchanged */
+  --animation-duration-fast: 100ms;
+  --animation-duration-normal: 200ms;
+  --animation-duration-slow: 300ms;
+
+  /* Chart Colors: Greens, Teals, complementary earth tones */
+  --chart-color-1: hsl(150 40% 40%); /* Money Green */
+  --chart-color-2: hsl(170 50% 45%); /* Teal */
+  --chart-color-3: hsl(120 30% 60%); /* Sage */
+  --chart-color-4: hsl(40 60% 60%);  /* Gold/Sand */
+  --chart-color-5: hsl(200 40% 50%); /* Slate Blue */
+}
+
+.dark {
+  /* DARK MODE Overrides - Deep Forest Theme (Lightened) */
+  
+  /* Backgrounds: Lifted deep forest green-black for less harsh contrast */
+  --background: hsl(150 15% 10%); 
+  --foreground: hsl(40 20% 94%);
+
+  /* Surface: Lighter dark green-gray */
+  --surface: hsl(150 12% 14%);
+  --surface-foreground: hsl(40 20% 94%);
+
+  /* Sidebar: Lighter panel */
+  --sidebar: hsl(150 15% 8%);
+  --sidebar-foreground: hsl(40 10% 85%);
+
+  /* Cards: Lighter dark green */
+  --card: hsl(150 12% 16%);
+  --card-foreground: hsl(40 20% 94%);
+
+  /* Popups/Modals */
+  --popup: hsl(150 12% 18%);
+  --popup-foreground: hsl(40 20% 96%);
+
+  /* Primary: Significantly brighter Money Green for better visibility */
+  --primary: hsl(150 60% 60%);
+  --primary-foreground: hsl(150 20% 10%);
+
+  /* Secondary: Lighter dark beige/olive tones */
+  --secondary: hsl(50 10% 25%);
+  --secondary-foreground: hsl(40 20% 90%);
+
+  /* Accent: Mint/light green */
+  --accent: hsl(150 30% 30%);
+  --accent-foreground: hsl(150 50% 90%);
+
+  /* Muted: Lighter olive/green-gray */
+  --muted: hsl(150 10% 22%);
+  --muted-foreground: hsl(150 5% 70%);
+
+  /* Status Colors - Brightened for visibility */
+  --success: hsl(140 60% 55%);
+  --success-foreground: hsl(140 90% 10%);
+  --error: hsl(0 70% 65%);
+  --error-foreground: hsl(0 100% 95%);
+  --warning: hsl(35 80% 65%);
+  --warning-foreground: hsl(35 100% 10%);
+  --info: hsl(200 60% 65%);
+  --info-foreground: hsl(200 100% 95%);
+  --info-hover: hsl(200 60% 55%);
+  --info-active: hsl(200 60% 45%);
+
+  /* Borders: Lighter dark green-gray to match surface */
+  --border: hsl(150 10% 25%);
+
+  /* Shadows */
+  --shadow: 0 1px 2px 0 hsl(0 0% 0% / 0.4);
+  --shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.4), 0 2px 4px -1px hsl(0 0% 0% / 0.2);
+  --shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.4), 0 4px 6px -2px hsl(0 0% 0% / 0.2);
+  --shadow-focus: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+  
+  /* Chart Colors - Adjusted for new dark mode brightness */
+  --chart-color-1: hsl(150 60% 60%); 
+  --chart-color-2: hsl(170 60% 60%); 
+  --chart-color-3: hsl(120 40% 70%); 
+  --chart-color-4: hsl(40 70% 70%);  
+  --chart-color-5: hsl(200 50% 70%); 
+}

@@ -1,0 +1,322 @@
+@layer base {
+  .card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-6);
+    box-shadow: var(--shadow);
+    height: 100%;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+  }
+
+  .title {
+    font-family: var(--font-family-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--card-foreground);
+    margin: 0;
+  }
+
+  /* Gauge Section */
+  .gaugeSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-4);
+    padding: var(--spacing-4) 0;
+  }
+
+  .statsDetails {
+    display: flex;
+    gap: var(--spacing-6);
+    align-items: center;
+  }
+
+  .statInfo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-1);
+  }
+
+  .statLabel {
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .statAmount {
+    font-family: var(--font-family-monospace);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  /* Breakdown Section */
+  .breakdownSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    border-top: 1px solid var(--border);
+    padding-top: var(--spacing-4);
+  }
+
+  .breakdownToggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: var(--spacing-2) 0;
+    cursor: pointer;
+    color: var(--foreground);
+    font-family: var(--font-family-base);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color var(--animation-duration-fast) ease;
+  }
+
+  .breakdownToggle:hover {
+    color: var(--primary);
+  }
+
+  .breakdownToggleText {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .breakdownContent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    padding-top: var(--spacing-2);
+  }
+
+  /* Insight Section */
+  .insightSection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    padding: var(--spacing-4);
+    background-color: color-mix(in srgb, var(--primary) 5%, transparent);
+    border-radius: var(--radius);
+    border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+  }
+
+  .insightHeader {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .insightIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .insightLabel {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .insightTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--foreground);
+    margin: 0;
+  }
+
+  .insightDescription {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .actionItems {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    margin-top: var(--spacing-2);
+  }
+
+  .actionItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-2) var(--spacing-3);
+    background-color: var(--card);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .actionItemName {
+    font-size: 0.875rem;
+    color: var(--foreground);
+    font-weight: 500;
+  }
+
+  .actionItemAmount {
+    font-family: var(--font-family-monospace);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--error);
+  }
+
+  /* Top Spending */
+  .topSpending {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+    border-top: 1px solid var(--border);
+    padding-top: var(--spacing-4);
+  }
+
+  .topSpendingTitle {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .categoryList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-3);
+  }
+
+  .categoryItem {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-1);
+    padding: var(--spacing-3);
+    background-color: var(--surface);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+
+  .categoryItemHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .categoryItemName {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  .categoryItemAmounts {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+  }
+
+  .categoryItemAmount {
+    font-family: var(--font-family-monospace);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .categoryItemPercentage {
+    font-family: var(--font-family-monospace);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+
+  /* Empty State */
+  .emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-8) var(--spacing-4);
+    gap: var(--spacing-4);
+    text-align: center;
+  }
+
+  .emptyIcon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--radius-full);
+    background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .emptyTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--foreground);
+    margin: 0;
+  }
+
+  .emptyText {
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+    margin: 0;
+    max-width: 400px;
+    line-height: 1.5;
+  }
+
+  /* Input styles for dialog */
+  .inputContainer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+    margin-bottom: var(--spacing-4);
+  }
+
+  .label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 640px) {
+    .card {
+      padding: var(--spacing-4);
+      gap: var(--spacing-4);
+    }
+
+    .statsDetails {
+      flex-direction: column;
+      gap: var(--spacing-3);
+    }
+
+    .insightSection {
+      padding: var(--spacing-3);
+    }
+  }
+}

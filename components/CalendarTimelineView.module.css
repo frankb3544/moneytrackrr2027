@@ -1,0 +1,239 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-left: var(--spacing-4);
+}
+
+.section {
+  display: flex;
+  position: relative;
+  padding-bottom: var(--spacing-6);
+}
+
+.timelineMarker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: var(--spacing-4);
+  width: 20px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--border);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  border: 2px solid var(--background);
+  z-index: 1;
+  margin-top: 1.25rem; /* Align with header text */
+}
+
+.sectionContent {
+  flex: 1;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-4);
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--animation-duration-fast);
+}
+
+.sectionHeader:hover {
+  background-color: var(--surface);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.sectionTitle {
+  font-family: var(--font-family-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.countBadge {
+  background-color: var(--surface);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.sectionTotal {
+  font-family: var(--font-family-monospace);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.chevron {
+  color: var(--muted-foreground);
+  transition: transform var(--animation-duration-fast);
+}
+
+.sectionHeader[data-state="open"] .chevron {
+  transform: rotate(180deg);
+}
+
+.eventList {
+  border-top: 1px solid var(--border);
+}
+
+.eventItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--spacing-4);
+  padding: var(--spacing-3) var(--spacing-4);
+  align-items: center;
+  cursor: pointer;
+  transition: background-color var(--animation-duration-fast);
+  border-bottom: 1px solid var(--border);
+}
+
+.eventItem:last-child {
+  border-bottom: none;
+}
+
+.eventItem:hover {
+  background-color: var(--surface);
+}
+
+.eventDate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface);
+  border-radius: var(--radius-sm);
+  width: 40px;
+  height: 40px;
+}
+
+.dateDay {
+  font-family: var(--font-family-monospace);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.dateMonth {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.eventDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.eventTitleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.eventTitle {
+  font-weight: 500;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.categoryIndicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.eventCategory {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-transform: capitalize;
+}
+
+.eventAmount {
+  font-family: var(--font-family-monospace);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.emptyState {
+  padding: var(--spacing-4);
+  text-align: center;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.timelineEnd {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-bottom: var(--spacing-4);
+}
+
+.timelineEnd .line {
+  height: 50%;
+  top: 0;
+  bottom: auto;
+}
+
+.endDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  margin-right: var(--spacing-4);
+  color: var(--muted-foreground);
+  margin-left: -2px; /* Adjust for width diff with marker */
+}
+
+.endText {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}

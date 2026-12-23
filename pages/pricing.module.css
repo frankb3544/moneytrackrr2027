@@ -1,0 +1,336 @@
+.container {
+  min-height: 100vh;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-family-base);
+}
+
+.hero {
+  padding: var(--spacing-16) var(--spacing-6);
+  text-align: center;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--primary) 10%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+.heroContent {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.heroTitle {
+  font-family: var(--font-family-heading);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-4);
+  letter-spacing: -0.02em;
+}
+
+.heroSubtitle {
+  font-size: 1.25rem;
+  color: var(--muted-foreground);
+  margin-bottom: var(--spacing-8);
+  line-height: 1.6;
+}
+
+.toggleContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  background-color: var(--surface);
+  padding: var(--spacing-4) var(--spacing-6);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+}
+
+.toggleLabel {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 1.125rem;
+  color: var(--muted-foreground);
+  transition: color var(--animation-duration-normal) ease;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: 0;
+}
+
+.activeLabel {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.saveBadge {
+  font-size: 0.75rem;
+  padding: var(--spacing-1) var(--spacing-2);
+}
+
+.pricingSection {
+  padding: var(--spacing-8) var(--spacing-6) var(--spacing-16);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-8);
+}
+
+.card {
+  background-color: var(--card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--animation-duration-normal) ease, box-shadow var(--animation-duration-normal) ease;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.cardActive {
+  box-shadow: 0 0 0 2px var(--primary);
+  background-color: color-mix(in srgb, var(--primary) 2%, var(--card));
+}
+
+.cardPro {
+  border: 2px solid var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.cardPro:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.popularBadge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  padding: var(--spacing-1) var(--spacing-4);
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.cardLifetime {
+  background: linear-gradient(to bottom right, var(--card), color-mix(in srgb, var(--accent) 20%, transparent));
+  border-color: var(--accent);
+}
+
+.limitedBadge {
+  position: absolute;
+  top: var(--spacing-4);
+  right: var(--spacing-4);
+}
+
+.cardHeader {
+  margin-bottom: var(--spacing-6);
+  padding-bottom: var(--spacing-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.planName {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-2);
+  color: var(--foreground);
+}
+
+.priceContainer {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-1);
+}
+
+.price {
+  font-size: 3rem;
+  font-weight: 800;
+  font-family: var(--font-family-heading);
+  letter-spacing: -0.02em;
+}
+
+.originalPrice {
+  color: var(--muted-foreground);
+  font-size: 1.25rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.savingsNote {
+  color: var(--success);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-3);
+}
+
+.period {
+  color: var(--muted-foreground);
+  font-size: 1.125rem;
+}
+
+.planDescription {
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  min-height: 3rem;
+}
+
+.cardFeatures {
+  flex-grow: 1;
+  margin-bottom: var(--spacing-8);
+}
+
+.featureList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.featureList li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+.checkIcon {
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cardFooter {
+  margin-top: auto;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.currentPlanIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 3rem;
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.faq {
+  padding: var(--spacing-16) var(--spacing-6);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.faqTitle {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-12);
+  font-family: var(--font-family-heading);
+}
+
+.faqGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-8);
+}
+
+.faqItem h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-3);
+  color: var(--foreground);
+}
+
+.faqItem p {
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+
+.cta {
+  padding: var(--spacing-20) var(--spacing-6);
+  text-align: center;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.ctaContent {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.ctaContent h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-4);
+  font-family: var(--font-family-heading);
+}
+
+.ctaContent p {
+  font-size: 1.25rem;
+  color: var(--muted-foreground);
+  margin-bottom: var(--spacing-8);
+}
+
+.ctaIcon {
+  margin-left: var(--spacing-2);
+}
+
+.footer {
+  padding: var(--spacing-8);
+  text-align: center;
+  color: var(--muted-foreground);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 1024px) {
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .faqGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .desktopOnly {
+    display: none;
+  }
+  
+  .toggleContainer {
+    flex-direction: column;
+    padding: var(--spacing-4);
+    border-radius: var(--radius-lg);
+  }
+}
